@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Мини-тест: Работа с формами в Bootstrap 5.3</title>
+  <style>
+    :root{
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: rgba(15, 23, 42, .12);
+      --shadow: 0 16px 40px rgba(15, 23, 42, .10);
+      --shadow-hover: 0 18px 46px rgba(15, 23, 42, .14);
+
+      --primary: #2563eb;
+      --primary-2: #1d4ed8;
+
+      --ok: #16a34a;
+      --bad: #dc2626;
+
+      --ring: rgba(37, 99, 235, .22);
+      --radius: 18px;
+
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: var(--font);
+      background:
+        radial-gradient(900px 500px at 12% 8%, rgba(37,99,235,.10), transparent 60%),
+        radial-gradient(700px 400px at 92% 18%, rgba(22,163,74,.08), transparent 60%),
+        radial-gradient(700px 500px at 50% 110%, rgba(220,38,38,.06), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height:1.5;
+    }
+
+    .wrap{
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 26px 16px 40px;
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+      min-height: 100svh;
+    }
+
+    header{
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+      padding: 10px 4px 0;
+    }
+
+    .title{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+
+    h1{
+      font-size: clamp(20px, 2.7vw, 30px);
+      margin:0;
+      letter-spacing: -0.02em;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background: rgba(37,99,235,.10);
+      border: 1px solid rgba(37,99,235,.18);
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: #1e40af;
+      font-size: 13px;
+      white-space:nowrap;
+      user-select:none;
+    }
+    .badge-dot{
+      width:8px;height:8px;border-radius:999px;
+      background: var(--primary);
+      box-shadow: 0 0 0 6px rgba(37,99,235,.12);
+    }
+
+    .subtitle{
+      color: var(--muted);
+      margin:0;
+      font-size: 14px;
+      max-width: 70ch;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .card:hover{
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(37,99,235,.20);
+    }
+
+    .toprow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+      margin-bottom: 10px;
+    }
+
+    .progress-text{
+      font-size: 13px;
+      color: var(--muted);
+      user-select:none;
+    }
+
+    .progressbar{
+      position: relative;
+      width: min(340px, 100%);
+      height: 10px;
+      background: rgba(15,23,42,.07);
+      border-radius: 999px;
+      overflow:hidden;
+      border: 1px solid rgba(15,23,42,.08);
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--primary), #60a5fa);
+      border-radius: 999px;
+      transition: width .35s ease;
+    }
+
+    .qbox{
+      display:flex;
+      gap: 14px;
+      flex-direction:column;
+      margin-top: 10px;
+    }
+
+    .qtitle{
+      margin:0;
+      font-size: clamp(18px, 2.2vw, 22px);
+      letter-spacing: -0.01em;
+    }
+
+    .qmeta{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-top:-2px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,.10);
+      background: rgba(15,23,42,.04);
+      color: rgba(15,23,42,.72);
+      user-select:none;
+    }
+
+    .code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 13px;
+      background: rgba(15,23,42,.04);
+      border: 1px solid rgba(15,23,42,.10);
+      padding: 10px 12px;
+      border-radius: 12px;
+      overflow:auto;
+      white-space: pre;
+      margin: 8px 0 0;
+    }
+
+    .options{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .opt{
+      display:flex;
+      gap: 12px;
+      align-items:flex-start;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: #fff;
+      cursor:pointer;
+      transition: transform .12s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+      user-select:none;
+      position: relative;
+      outline: none;
+    }
+    .opt:hover{
+      transform: translateY(-1px);
+      border-color: rgba(37,99,235,.28);
+      box-shadow: 0 10px 20px rgba(15,23,42,.08);
+      background: rgba(37,99,235,.03);
+    }
+    .opt:focus-visible{
+      box-shadow: 0 0 0 5px var(--ring);
+      border-color: rgba(37,99,235,.42);
+    }
+    .opt[aria-disabled="true"]{
+      cursor: default;
+      opacity: .9;
+    }
+    .opt[aria-disabled="true"]:hover{
+      transform:none;
+      box-shadow:none;
+      background:#fff;
+    }
+
+    .letter{
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(15,23,42,.03);
+      flex: 0 0 auto;
+      color: rgba(15,23,42,.78);
+    }
+
+    .opt-text{
+      display:flex;
+      flex-direction:column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .opt-main{
+      font-size: 15px;
+      color: rgba(15,23,42,.92);
+      word-wrap: break-word;
+    }
+    .opt-sub{
+      font-size: 12px;
+      color: var(--muted);
+      display:none;
+    }
+
+    .opt.correct{
+      border-color: rgba(22,163,74,.45);
+      background: rgba(22,163,74,.06);
+    }
+    .opt.correct .letter{
+      border-color: rgba(22,163,74,.35);
+      background: rgba(22,163,74,.12);
+      color: #065f46;
+    }
+
+    .opt.wrong{
+      border-color: rgba(220,38,38,.40);
+      background: rgba(220,38,38,.06);
+    }
+    .opt.wrong .letter{
+      border-color: rgba(220,38,38,.32);
+      background: rgba(220,38,38,.12);
+      color: #7f1d1d;
+    }
+
+    .hintline{
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 20px;
+    }
+    .hintline strong{ color: rgba(15,23,42,.85); }
+
+    .actions{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 12px;
+      flex-wrap:wrap;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(15,23,42,.14);
+    }
+
+    .btn{
+      appearance:none;
+      border: 1px solid rgba(15,23,42,.12);
+      background: #fff;
+      color: rgba(15,23,42,.90);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight: 650;
+      font-size: 14px;
+      transition: transform .12s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease, opacity .18s ease;
+      user-select:none;
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(15,23,42,.10);
+      border-color: rgba(37,99,235,.22);
+      background: rgba(37,99,235,.03);
+    }
+    .btn:active{ transform: translateY(0); }
+    .btn:focus-visible{
+      outline:none;
+      box-shadow: 0 0 0 5px var(--ring);
+      border-color: rgba(37,99,235,.42);
+    }
+    .btn[disabled]{
+      cursor:not-allowed;
+      opacity: .55;
+      transform:none !important;
+      box-shadow:none !important;
+    }
+
+    .btn-primary{
+      border-color: rgba(37,99,235,.25);
+      background: linear-gradient(180deg, rgba(37,99,235,.95), rgba(29,78,216,.98));
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(37,99,235,.20);
+    }
+    .btn-primary:hover{
+      border-color: rgba(37,99,235,.35);
+      background: linear-gradient(180deg, rgba(37,99,235,1), rgba(29,78,216,1));
+      box-shadow: 0 14px 30px rgba(37,99,235,.26);
+    }
+
+    .btn-ghost{
+      background: transparent;
+    }
+
+    .result{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+
+    .score{
+      font-size: clamp(18px, 2.2vw, 22px);
+      margin:0;
+    }
+
+    .scorebox{
+      display:flex;
+      gap: 12px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .scorepill{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(15,23,42,.03);
+      user-select:none;
+    }
+    .big{
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .small{
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer{
+      margin-top: auto;
+      padding: 14px 6px 0;
+      color: var(--muted);
+      font-size: 13px;
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+    }
+
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(15,23,42,.03);
+      color: rgba(15,23,42,.80);
+    }
+
+    @media (min-width: 720px){
+      .card{ padding: 22px; }
+      .options{ grid-template-columns: 1fr 1fr; }
+      .opt{ padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Мини-тест: формы в Bootstrap 5.3</h1>
+        <div class="badge" title="10 вопросов, один правильный ответ">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>10 вопросов • 1 ответ</span>
+        </div>
+      </div>
+      <p class="subtitle">
+        Выберите вариант <strong>A–D</strong>. После выбора вы сразу увидите, верно ли ответили.
+        Затем нажмите «Далее».
+      </p>
+    </header>
+
+    <main class="card" id="card" aria-live="polite">
+      <div class="toprow">
+        <div class="progress-text" id="progressText">Вопрос 1 из 10</div>
+        <div class="progressbar" aria-label="Прогресс">
+          <div class="bar" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="qbox" id="quizArea">
+        <!-- Question renders here -->
+      </div>
+
+      <div class="hintline" id="hintLine" role="status" aria-live="polite"></div>
+
+      <div class="actions" id="actions">
+        <button class="btn btn-ghost" id="resetBtn" type="button" title="Сбросить тест">
+          ↺ Сброс
+        </button>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+          <button class="btn" id="nextBtn" type="button" disabled>
+            Далее →
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div><strong>Инструкция:</strong> кликните по варианту ответа — он подсветится (зелёный/красный). Затем нажмите <span class="kbd">Далее</span>. В конце нажмите <span class="kbd">Пройти заново</span>.</div>
+      <div>Подсказка: тест написан без библиотек и легко редактируется — вопросы лежат в массиве <span class="kbd">questions</span> внизу файла.</div>
+    </footer>
+  </div>
+
+  <script>
+    // ====== ДАННЫЕ ТЕСТА (легко редактировать) ======
+    // Правильные ответы распределены примерно равномерно по A/B/C/D.
+    const questions = [
+      {
+        topic: "form-control",
+        text: "Какой класс Bootstrap обычно добавляют к <input> для красивого поля ввода?",
+        code: `<input type="text" class="...">`,
+        options: ["form-control", "form-input", "input-control", "form-field"],
+        correctIndex: 0 // A
+      },
+      {
+        topic: "form-label",
+        text: "Какой класс применяют к <label> в формах Bootstrap 5?",
+        code: `<label class="...">Email</label>`,
+        options: ["label-control", "form-text", "form-label", "label-form"],
+        correctIndex: 2 // C
+      },
+      {
+        topic: "for + id",
+        text: "Как правильно связать label и input?",
+        code: `<label for="email">Email</label>\n<input id="email">`,
+        options: [
+          "label должен иметь class=\"form-control\"",
+          "id у input должен совпадать со значением for у label",
+          "нужно обернуть input в <label>",
+          "нужно добавить aria-label и больше ничего"
+        ],
+        correctIndex: 1 // B
+      },
+      {
+        topic: "spacing utilities",
+        text: "Что делает класс mt-3?",
+        options: [
+          "Добавляет padding сверху на 3",
+          "Добавляет margin снизу на 3",
+          "Добавляет margin сверху на 3",
+          "Добавляет padding слева на 3"
+        ],
+        correctIndex: 2 // C
+      },
+      {
+        topic: "padding vs margin",
+        text: "В чём ключевое отличие padding и margin?",
+        options: [
+          "padding — внешний отступ, margin — внутренний",
+          "margin — внутренний отступ, padding — внешний",
+          "padding — внутренний отступ, margin — внешний",
+          "они одинаковые, просто разные названия"
+        ],
+        correctIndex: 2 // C
+      },
+      {
+        topic: "sizes",
+        text: "Как сделать поле ввода больше стандартного размера?",
+        code: `<input class="form-control ...">`,
+        options: ["form-control-xl", "form-control-lg", "form-control-big", "form-lg"],
+        correctIndex: 1 // B
+      },
+      {
+        topic: "checkboxes",
+        text: "Какой набор классов используют для чекбокса Bootstrap?",
+        options: [
+          "form-check + form-check-input + form-check-label",
+          "form-control + form-label",
+          "check-control + check-label",
+          "form-switch + form-switch-label"
+        ],
+        correctIndex: 0 // A
+      },
+      {
+        topic: "buttons",
+        text: "Какой класс задаёт «зелёную» кнопку (успех) в Bootstrap?",
+        code: `<button class="btn ...">OK</button>`,
+        options: ["btn-green", "btn-ok", "btn-success", "btn-positive"],
+        correctIndex: 2 // C
+      },
+      {
+        topic: "form-text + aria-describedby",
+        text: "Для чего обычно используют aria-describedby у поля ввода?",
+        code: `<input aria-describedby="helpId">\n<div id="helpId" class="form-text">...</div>`,
+        options: [
+          "Чтобы запретить ввод (как disabled)",
+          "Чтобы связать поле с поясняющим текстом/подсказкой для доступности",
+          "Чтобы автоматически добавить placeholder",
+          "Чтобы сделать поле только для чтения (readonly)"
+        ],
+        correctIndex: 1 // B
+      },
+      {
+        topic: "disabled vs readonly",
+        text: "Что верно про disabled и readonly?",
+        options: [
+          "readonly скрывает поле, disabled — показывает",
+          "disabled можно редактировать, readonly нельзя",
+          "readonly полностью отключает фокус, disabled — нет",
+          "disabled нельзя редактировать и оно обычно не отправляется; readonly редактировать нельзя, но значение отправляется"
+        ],
+        correctIndex: 3 // D
+      }
+    ];
+
+    // ====== ЛОГИКА ТЕСТА ======
+    const state = {
+      index: 0,
+      score: 0,
+      answered: false,
+      chosenIndex: null
+    };
+
+    const els = {
+      quizArea: document.getElementById("quizArea"),
+      hintLine: document.getElementById("hintLine"),
+      nextBtn: document.getElementById("nextBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      progressText: document.getElementById("progressText"),
+      progressBar: document.getElementById("progressBar"),
+      card: document.getElementById("card")
+    };
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function updateProgress(){
+      const total = questions.length;
+      const current = Math.min(state.index + 1, total);
+      els.progressText.textContent = `Вопрос ${current} из ${total}`;
+      const percent = (state.index / total) * 100;
+      // бар заполняется "пройденными", а не текущим
+      els.progressBar.style.width = `${Math.round(percent)}%`;
+    }
+
+    function setHint(text, type){
+      // type: "ok" | "bad" | "neutral"
+      if(!text){
+        els.hintLine.textContent = "";
+        return;
+      }
+      const prefix = type === "ok" ? "✅ " : type === "bad" ? "❌ " : "ℹ️ ";
+      els.hintLine.innerHTML = `<strong>${prefix}</strong>${escapeHtml(text)}`;
+    }
+
+    function renderQuestion(){
+      const q = questions[state.index];
+      state.answered = false;
+      state.chosenIndex = null;
+
+      els.nextBtn.disabled = true;
+      els.nextBtn.textContent = state.index === questions.length - 1 ? "Завершить →" : "Далее →";
+      setHint("Выберите один вариант ответа.", "neutral");
+      updateProgress();
+
+      const codeBlock = q.code ? `<pre class="code" aria-label="Код"><code>${escapeHtml(q.code)}</code></pre>` : "";
+
+      const letters = ["A", "B", "C", "D"];
+      const optionsHtml = q.options.map((opt, i) => {
+        return `
+          <button class="opt" type="button" data-index="${i}" aria-label="Вариант ${letters[i]}">
+            <div class="letter" aria-hidden="true">${letters[i]}</div>
+            <div class="opt-text">
+              <div class="opt-main">${escapeHtml(opt)}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      els.quizArea.innerHTML = `
+        <div>
+          <h2 class="qtitle">${escapeHtml(q.text)}</h2>
+          <div class="qmeta">
+            <span class="pill">Тема: ${escapeHtml(q.topic)}</span>
+            <span class="pill">1 правильный ответ</span>
+          </div>
+          ${codeBlock}
+        </div>
+
+        <div class="options" id="options">
+          ${optionsHtml}
+        </div>
+      `;
+
+      // Навесим обработчики на варианты
+      const optionButtons = Array.from(document.querySelectorAll(".opt"));
+      optionButtons.forEach(btn => {
+        btn.addEventListener("click", () => onChoose(btn, optionButtons));
+      });
+    }
+
+    function onChoose(btn, allButtons){
+      if(state.answered) return;
+
+      const q = questions[state.index];
+      const chosen = Number(btn.dataset.index);
+      state.answered = true;
+      state.chosenIndex = chosen;
+
+      // Подсветка
+      allButtons.forEach(b => b.setAttribute("aria-disabled", "true"));
+
+      const correct = q.correctIndex;
+      const isCorrect = chosen === correct;
+
+      allButtons.forEach((b) => {
+        const i = Number(b.dataset.index);
+        if(i === correct) b.classList.add("correct");
+        if(i === chosen && !isCorrect) b.classList.add("wrong");
+      });
+
+      if(isCorrect){
+        state.score += 1;
+        setHint("Верно! Отлично 👌", "ok");
+      } else {
+        const letters = ["A","B","C","D"];
+        setHint(`Неверно. Правильный ответ: ${letters[correct]}.`, "bad");
+      }
+
+      els.nextBtn.disabled = false;
+      // лёгкий фокус на кнопку "Далее"
+      els.nextBtn.focus({ preventScroll: true });
+    }
+
+    function renderResult(){
+      const total = questions.length;
+      els.progressText.textContent = `Готово • ${total} вопросов`;
+      els.progressBar.style.width = "100%";
+      setHint("", "neutral");
+
+      const percent = Math.round((state.score / total) * 100);
+      let comment = "Хороший старт!";
+      if(percent >= 90) comment = "Отлично! Очень уверенно 💪";
+      else if(percent >= 70) comment = "Супер! Ещё чуть-чуть — и идеально ✨";
+      else if(percent >= 50) comment = "Неплохо! Повтори темы, где ошибся 🙂";
+      else comment = "Ничего страшного — пройди ещё раз и закрепи базу 👍";
+
+      els.quizArea.innerHTML = `
+        <div class="result">
+          <h2 class="qtitle">Итог</h2>
+          <p class="subtitle" style="margin:0">${escapeHtml(comment)}</p>
+
+          <div class="scorebox" style="margin-top:6px;">
+            <div class="scorepill">
+              <span class="big">Ваш результат: ${state.score}/${total}</span>
+            </div>
+            <div class="scorepill">
+              <span class="small">Процент: <strong>${percent}%</strong></span>
+            </div>
+          </div>
+
+          <div class="hintline" style="margin-top:8px;">
+            Хотите улучшить результат? Нажмите «Пройти заново».
+          </div>
+        </div>
+      `;
+
+      els.nextBtn.textContent = "Пройти заново";
+      els.nextBtn.disabled = false;
+      els.nextBtn.classList.add("btn-primary");
+    }
+
+    function next(){
+      if(state.index < questions.length - 1){
+        state.index += 1;
+        renderQuestion();
+      } else {
+        // если мы на последнем вопросе и он уже отвечен — покажем результат
+        renderResult();
+      }
+    }
+
+    function reset(){
+      state.index = 0;
+      state.score = 0;
+      state.answered = false;
+      state.chosenIndex = null;
+
+      els.nextBtn.classList.remove("btn-primary");
+      els.nextBtn.disabled = true;
+      renderQuestion();
+    }
+
+    // Кнопки
+    els.nextBtn.addEventListener("click", () => {
+      // Если на экране результат — "Пройти заново"
+      if(els.nextBtn.textContent.includes("Пройти заново")){
+        els.nextBtn.classList.remove("btn-primary");
+        reset();
+        return;
+      }
+      next();
+    });
+
+    els.resetBtn.addEventListener("click", reset);
+
+    // Горячие клавиши: 1-4 / A-D / Enter
+    document.addEventListener("keydown", (e) => {
+      const key = e.key.toLowerCase();
+
+      // Enter — далее (если можно)
+      if(key === "enter" && !els.nextBtn.disabled){
+        e.preventDefault();
+        els.nextBtn.click();
+        return;
+      }
+
+      // Не выбираем варианты на экране результата
+      if(document.querySelector(".result")) return;
+
+      const map = { "1":0, "2":1, "3":2, "4":3, "a":0, "b":1, "c":2, "d":3 };
+      if(map[key] === undefined) return;
+
+      const btn = document.querySelector(`.opt[data-index="${map[key]}"]`);
+      if(btn && !state.answered){
+        e.preventDefault();
+        btn.click();
+      }
+    });
+
+    // Старт
+    reset();
+  </script>
+</body>
+</html>
